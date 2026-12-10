@@ -1,0 +1,557 @@
+/* Mono theme for Tiny File Manager
+   Add class="theme-mono" to the body element.
+   Font files expected in ./fonts/.
+*/
+
+                @font-face {
+                    font-family: 'JetBrains Mono';
+                    src: url('fonts/JetBrainsMono-Regular.woff2') format('woff2');
+                    font-weight: 400;
+                    font-style: normal;
+                    font-display: swap;
+                }
+                @font-face {
+                    font-family: 'JetBrains Mono';
+                    src: url('fonts/JetBrainsMono-Medium.woff2') format('woff2');
+                    font-weight: 500;
+                    font-style: normal;
+                    font-display: swap;
+                }
+                @font-face {
+                    font-family: 'JetBrains Mono';
+                    src: url('fonts/JetBrainsMono-Bold.woff2') format('woff2');
+                    font-weight: 700;
+                    font-style: normal;
+                    font-display: swap;
+                }
+                body.theme-mono {
+                    --mono-bg: #000;
+                    --mono-surface: #111214;
+                    --mono-elevated: #191b1f;
+                    --mono-hover: #22252a;
+                    --mono-border: #25272c;
+                    --mono-border-hover: #383b42;
+                    --mono-text: #fff;
+                    --mono-body: #c9cdd4;
+                    --mono-muted: #7f8590;
+                    background: var(--mono-bg) !important;
+                    color: var(--mono-body) !important;
+                    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+                    font-size: 13px;
+                    line-height: 1.65;
+                }
+                .theme-mono #wrapper { max-width: 1800px; }
+                .theme-mono .main-nav {
+                    background: rgba(0,0,0,.94) !important;
+                    border: 1px solid var(--mono-border);
+                    border-radius: 7px;
+                    box-shadow: none;
+                }
+                .theme-mono .navbar-brand,
+                .theme-mono .navbar-nav .nav-link,
+                .theme-mono .navbar-nav i,
+                .theme-mono .bread-crumb,
+                .theme-mono .main-nav a { color: var(--mono-text) !important; }
+                .theme-mono .navbar-brand { font-weight: 700; letter-spacing: -.03em; }
+                .theme-mono .navbar-toggler { border-color: var(--mono-border-hover); }
+                .theme-mono .card,
+                .theme-mono .modal-content,
+                .theme-mono .dropdown-menu,
+                .theme-mono .list-group-item,
+                .theme-mono .message {
+                    color: var(--mono-body);
+                    background: var(--mono-surface);
+                    border-color: var(--mono-border);
+                    border-radius: 7px;
+                    box-shadow: none;
+                }
+                .theme-mono .card-header,
+                .theme-mono .card-footer { background: var(--mono-elevated); border-color: var(--mono-border); }
+                .theme-mono h1, .theme-mono h2, .theme-mono h3,
+                .theme-mono h4, .theme-mono h5, .theme-mono h6,
+                .theme-mono .card-title, .theme-mono label,
+                .theme-mono .modal-title { color: var(--mono-text); }
+                .theme-mono a,
+                .theme-mono a:visited,
+                .theme-mono #main-table .filename a,
+                .theme-mono i.go-back { color: var(--mono-text); }
+                .theme-mono a:hover { color: #c9cdd4; }
+                .theme-mono .form-control,
+                .theme-mono .form-select,
+                .theme-mono .input-group-text {
+                    color: var(--mono-body);
+                    background: var(--mono-elevated);
+                    border: 1px solid var(--mono-border);
+                    border-radius: 5px;
+                    font-family: inherit;
+                }
+                .theme-mono .form-control:focus,
+                .theme-mono .form-select:focus {
+                    color: var(--mono-text);
+                    background: var(--mono-elevated);
+                    border-color: var(--mono-border-hover);
+                    box-shadow: 0 0 0 .15rem rgba(255,255,255,.07);
+                }
+                .theme-mono .btn,
+                .theme-mono .page-link {
+                    font-family: inherit;
+                    border-radius: 5px;
+                }
+                .theme-mono .btn-primary,
+                .theme-mono .btn-success {
+                    color: #000;
+                    background: #fff;
+                    border-color: #fff;
+                }
+                .theme-mono .btn-primary:hover,
+                .theme-mono .btn-success:hover { background: #c9cdd4; border-color: #c9cdd4; }
+                .theme-mono .btn-outline-primary,
+                .theme-mono .btn-outline-secondary,
+                .theme-mono .btn-outline-success {
+                    color: var(--mono-text);
+                    border-color: var(--mono-border-hover);
+                }
+                .theme-mono .btn-outline-primary:hover,
+                .theme-mono .btn-outline-secondary:hover,
+                .theme-mono .btn-outline-success:hover {
+                    color: var(--mono-text);
+                    background: var(--mono-hover);
+                    border-color: var(--mono-border-hover);
+                }
+                .theme-mono .table {
+                    --bs-table-color: var(--mono-body);
+                    --bs-table-bg: var(--mono-surface);
+                    --bs-table-border-color: var(--mono-border);
+                    --bs-table-striped-bg: #15171a;
+                    --bs-table-hover-bg: var(--mono-hover);
+                    --bs-table-hover-color: var(--mono-text);
+                    color: var(--mono-body);
+                    border-color: var(--mono-border);
+                }
+                .theme-mono .table thead th { color: var(--mono-text); background: var(--mono-elevated); }
+                .theme-mono .table td, .theme-mono .table th { border-color: var(--mono-border); }
+                .theme-mono .table-hover tbody tr:hover td { background: var(--mono-hover); color: var(--mono-text); }
+                .theme-mono .dropdown-item { color: var(--mono-body); }
+                .theme-mono .dropdown-item:hover { color: var(--mono-text); background: var(--mono-hover); }
+                .theme-mono .breadcrumb,
+                .theme-mono .text-muted,
+                .theme-mono .small { color: var(--mono-muted) !important; }
+                .theme-mono hr { border-color: var(--mono-border); opacity: 1; }
+                .theme-mono .dropzone { color: var(--mono-body); background: transparent; border-color: var(--mono-border-hover); }
+                .theme-mono .pagination .page-link { color: var(--mono-text); background: var(--mono-surface); border-color: var(--mono-border); }
+                .theme-mono .pagination .active .page-link { color: #000; background: #fff; border-color: #fff; }
+                .theme-mono .alert { color: var(--mono-body); background: var(--mono-elevated); border-color: var(--mono-border); }
+                .theme-mono .modal-header,
+                .theme-mono .modal-footer { border-color: var(--mono-border); }
+                .theme-mono .btn-close { filter: invert(1); }
+                .theme-mono .custom-control-input { accent-color: #fff; }
+                .theme-mono .dataTables_wrapper .dataTables_info,
+                .theme-mono .dataTables_wrapper .dataTables_length,
+                .theme-mono .dataTables_wrapper .dataTables_filter,
+                .theme-mono .dataTables_wrapper .dataTables_paginate { color: var(--mono-muted) !important; }
+
+/* Login page styles */
+            /* Mono theme – inspired by styles.css */
+            @font-face {
+                font-family: 'JetBrains Mono';
+                src: url('fonts/JetBrainsMono-Regular.woff2') format('woff2');
+                font-weight: 400;
+                font-style: normal;
+                font-display: swap;
+            }
+            @font-face {
+                font-family: 'JetBrains Mono';
+                src: url('fonts/JetBrainsMono-Medium.woff2') format('woff2');
+                font-weight: 500;
+                font-style: normal;
+                font-display: swap;
+            }
+            body.fm-login-page.theme-mono {
+                --mono-bg: #000;
+                --mono-surface: #111214;
+                --mono-border: #25272c;
+                --mono-text: #fff;
+                --mono-muted: #7f8590;
+                background: var(--mono-bg);
+                color: #c9cdd4;
+                font-family: 'JetBrains Mono', ui-monospace, monospace;
+            }
+            .theme-mono .card {
+                color: #c9cdd4;
+                background: var(--mono-surface);
+                border: 1px solid var(--mono-border);
+                border-radius: 8px;
+                box-shadow: none;
+            }
+            .theme-mono .card-title,
+            .theme-mono label { color: var(--mono-text); }
+            .theme-mono .form-control {
+                color: var(--mono-text);
+                background: #191b1f;
+                border: 1px solid var(--mono-border);
+                border-radius: 5px;
+                font-family: inherit;
+            }
+            .theme-mono .form-control:focus {
+                border-color: #555b65;
+                box-shadow: 0 0 0 .15rem rgba(255,255,255,.08);
+            }
+            .theme-mono .btn-success {
+                color: #000;
+                background: #fff;
+                border-color: #fff;
+                font-family: inherit;
+                font-weight: 600;
+            }
+            .theme-mono .btn-success:hover {
+                color: #000;
+                background: #c9cdd4;
+                border-color: #c9cdd4;
+            }
+            .theme-mono .footer,
+            .theme-mono .footer a { color: var(--mono-muted) !important; }
+            .theme-mono hr { border-color: var(--mono-border); opacity: 1; }
+
+
+
+/* Mobile file list: show only the object name, without horizontal scrolling. */
+@media (max-width: 767.98px) {
+    body.theme-mono #wrapper.container-fluid {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    body.theme-mono .table-responsive {
+        overflow-x: visible;
+        border: 1px solid var(--mono-border);
+        border-radius: 7px;
+        background: var(--mono-surface);
+    }
+
+    body.theme-mono #main-table {
+        width: 100% !important;
+        min-width: 0 !important;
+        table-layout: fixed;
+        margin: 0;
+        font-size: 13px;
+    }
+
+    body.theme-mono #main-table.has-select-column tr > *:not(:nth-child(2)),
+    body.theme-mono #main-table.readonly-mode tr > *:not(:first-child) {
+        display: none !important;
+    }
+
+    body.theme-mono #main-table th,
+    body.theme-mono #main-table td {
+        width: auto !important;
+        padding: 11px 12px !important;
+        border-left: 0;
+        border-right: 0;
+        vertical-align: middle;
+    }
+
+    body.theme-mono #main-table .filename,
+    body.theme-mono #main-table .filename a {
+        display: block;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+        white-space: normal;
+    }
+
+    body.theme-mono #main-table tbody tr,
+    body.theme-mono #main-table tr {
+        background: var(--mono-surface);
+    }
+
+    body.theme-mono #main-table tbody tr:active,
+    body.theme-mono #main-table tbody tr:hover {
+        background: var(--mono-hover);
+    }
+
+    body.theme-mono #main-table tfoot td {
+        white-space: normal;
+        font-size: 11px;
+        line-height: 1.8;
+    }
+
+    body.theme-mono .btn-group {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+        width: 100%;
+    }
+
+    body.theme-mono .btn-group .btn {
+        margin: 0;
+        white-space: normal;
+        min-width: 0;
+    }
+}
+
+/* Improved mobile navigation for the Mono theme */
+@media (max-width: 991.98px) {
+    body.theme-mono .main-nav {
+        position: relative;
+        z-index: 1030;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 12px;
+        margin: 0 0 14px !important;
+        background: rgba(8, 8, 9, .98) !important;
+        border: 1px solid var(--mono-border);
+        border-radius: 9px;
+    }
+
+    body.theme-mono .main-nav .navbar-brand {
+        flex: 1 1 auto;
+        min-width: 0;
+        margin: 0;
+        padding: 7px 4px;
+        font-size: 14px;
+        line-height: 1.4;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    body.theme-mono .main-nav .navbar-toggler {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 44px;
+        width: 44px;
+        height: 42px;
+        padding: 0;
+        border: 1px solid var(--mono-border-hover);
+        border-radius: 7px;
+        background: var(--mono-elevated);
+        box-shadow: none;
+    }
+
+    body.theme-mono .main-nav .navbar-toggler:focus {
+        box-shadow: 0 0 0 2px rgba(255,255,255,.12);
+    }
+
+    body.theme-mono .main-nav .navbar-toggler-icon {
+        width: 21px;
+        height: 21px;
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255,255,255,0.92)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+
+    body.theme-mono .main-nav .navbar-collapse {
+        flex-basis: 100%;
+        width: 100%;
+        min-width: 0;
+        padding-top: 10px;
+        border-top: 1px solid var(--mono-border);
+    }
+
+    body.theme-mono .main-nav .navbar-collapse > div:first-child {
+        width: 100%;
+        max-width: 100%;
+        padding: 5px 2px 12px;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+        white-space: nowrap;
+        scrollbar-width: thin;
+        scrollbar-color: var(--mono-border-hover) transparent;
+    }
+
+    body.theme-mono .main-nav .navbar-collapse > div:first-child a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 36px;
+        padding: 5px 8px;
+        color: var(--mono-body) !important;
+        text-decoration: none;
+        border: 1px solid var(--mono-border);
+        border-radius: 6px;
+        background: var(--mono-surface);
+    }
+
+    body.theme-mono .main-nav .navbar-collapse > div:first-child a:first-child {
+        color: var(--mono-text) !important;
+    }
+
+    body.theme-mono .main-nav .bread-crumb {
+        padding: 0 5px;
+        color: var(--mono-muted) !important;
+    }
+
+    body.theme-mono .main-nav .navbar-collapse > div:last-child {
+        width: 100%;
+        max-width: 100%;
+        padding: 0;
+    }
+
+    body.theme-mono .main-nav .navbar-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    body.theme-mono .main-nav .navbar-nav > .nav-item {
+        width: auto;
+        min-width: 0;
+        margin: 0 !important;
+    }
+
+    body.theme-mono .main-nav .navbar-nav > .nav-item:first-child {
+        grid-column: 1 / -1;
+    }
+
+    body.theme-mono .main-nav .navbar-nav .nav-link {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        width: 100%;
+        min-height: 44px;
+        padding: 9px 11px;
+        color: var(--mono-text) !important;
+        background: var(--mono-surface);
+        border: 1px solid var(--mono-border);
+        border-radius: 7px;
+        text-decoration: none;
+        line-height: 1.35;
+    }
+
+    body.theme-mono .main-nav .navbar-nav .nav-link:active,
+    body.theme-mono .main-nav .navbar-nav .nav-link:hover {
+        background: var(--mono-hover);
+        border-color: var(--mono-border-hover);
+    }
+
+    body.theme-mono .main-nav .navbar-nav .nav-link i {
+        width: 18px;
+        flex: 0 0 18px;
+        text-align: center;
+    }
+
+    body.theme-mono .main-nav .navbar-nav .input-group {
+        display: flex;
+        flex-wrap: nowrap;
+        width: 100%;
+        margin: 0 !important;
+    }
+
+    body.theme-mono .main-nav #search-addon {
+        width: 100%;
+        min-width: 0;
+        height: 44px;
+        font-size: 14px;
+    }
+
+    body.theme-mono .main-nav .input-group-text {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 42px;
+        height: 44px;
+        padding: 0 11px;
+    }
+
+    body.theme-mono .main-nav .dropdown-menu {
+        z-index: 1040;
+        min-width: 100%;
+        margin-top: 5px;
+        padding: 5px;
+        background: var(--mono-surface);
+        border: 1px solid var(--mono-border-hover);
+        border-radius: 7px;
+        box-shadow: 0 12px 28px rgba(0,0,0,.45);
+    }
+
+    body.theme-mono .main-nav .dropdown-item {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        min-height: 42px;
+        padding: 9px 10px;
+        border-radius: 5px;
+        white-space: normal;
+    }
+
+    body.theme-mono .main-nav .avatar .dropdown-menu {
+        right: 0;
+        left: auto;
+        min-width: 190px;
+    }
+}
+
+@media (max-width: 420px) {
+    body.theme-mono .main-nav .navbar-nav {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.theme-mono .main-nav .navbar-nav > .nav-item:first-child {
+        grid-column: auto;
+    }
+}
+
+
+/* Responsive full-screen image preview */
+#fm-image-preview {
+    position: fixed;
+    inset: 0;
+    z-index: 20000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 56px 18px 24px;
+    background: rgba(0, 0, 0, .92);
+    cursor: zoom-out;
+}
+#fm-image-preview .fm-image-preview-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    max-width: 100%;
+    max-height: 100%;
+    cursor: default;
+}
+#fm-image-preview img {
+    display: block;
+    max-width: min(94vw, 1500px);
+    max-height: calc(100dvh - 112px);
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 6px;
+    box-shadow: 0 12px 45px rgba(0,0,0,.5);
+}
+#fm-image-preview .fm-image-preview-caption {
+    max-width: 90vw;
+    color: #e6e8eb;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+#fm-image-preview .fm-image-preview-close {
+    position: absolute;
+    top: max(12px, env(safe-area-inset-top));
+    right: max(14px, env(safe-area-inset-right));
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid #555;
+    border-radius: 50%;
+    background: #191b1f;
+    color: #fff;
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+}
+body.fm-image-preview-open { overflow: hidden; }
+@media (max-width: 767px) {
+    #fm-image-preview { padding: 60px 8px 18px; }
+    #fm-image-preview img { max-width: 98vw; max-height: calc(100dvh - 100px); border-radius: 3px; }
+    #fm-image-preview .fm-image-preview-caption { font-size: 12px; }
+}
